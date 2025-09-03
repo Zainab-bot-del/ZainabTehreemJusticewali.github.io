@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Twitter Clone</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            margin: 0;
+            color: #1a1a1a;
+        }
+        .container {
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 600px;
+            margin: 20px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-bottom: 20px;
+        }
+        .header {
+            background-color: #1da1f2;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 2em;
+            font-weight: bold;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        .form-section {
+            padding: 30px;
+            width: 100%;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .form-section h2 {
+            margin-top: 0;
+            color: #1da1f2;
+            margin-bottom: 20px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+            width: 80%;
+            max-width: 400px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #555;
+        }
+        .form-group input[type="text"],
+        .form-group input[type="password"],
+        .form-group input[type="email"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 1em;
+        }
+        .form-group input[type="text"]:focus,
+        .form-group input[type="password"]:focus,
+        .form-group input[type="email"]:focus {
+            outline: none;
+            border-color: #1da1f2;
+            box-shadow: 0 0 0 3px rgba(29, 161, 242, 0.2);
+        }
+        .btn {
+            background-color: #1da1f2;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+            margin-top: 10px;
+            width: 80%;
+            max-width: 400px;
+        }
+        .btn:hover {
+            background-color: #0c85d0;
+        }
+        .switch-form {
+            margin-top: 20px;
+            font-size: 0.9em;
+            color: #666;
+        }
+        .switch-form a {
+            color: #1da1f2;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .switch-form a:hover {
+            text-decoration: underline;
+        }
+        .feed-section {
+            padding: 20px;
+            width: 100%;
+            box-sizing: border-box;
+            display: none; /* Hidden by default */
+        }
+        .feed-section h2 {
+            color: #1da1f2;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .new-tweet-form {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 30px;
+            border: 1px solid #eee;
+            border-radius: 12px;
+            padding: 20px;
+            background-color: #f9f9f9;
+        }
+        .new-tweet-form textarea {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 1em;
+            resize: vertical;
+            min-height: 80px;
+            margin-bottom: 10px;
+        }
+        .new-tweet-form textarea:focus {
+            outline: none;
+            border-color: #1da1f2;
+            box-shadow: 0 0 0 3px rgba(29, 161, 242, 0.2);
+        }
+        .new-tweet-form button {
+            align-self: flex-end;
+            background-color: #1da1f2;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+        .new-tweet-form button:hover {
+            background-color: #0c85d0;
+        }
+        .tweet-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .tweet-item {
+            background-color: #ffffff;
+            border: 1px solid #eee;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+        .tweet-author {
+            font-weight: bold;
+            color: #1da1f2;
+            margin-bottom: 5px;
+        }
+        .tweet-content {
+            line-height: 1.5;
+            color: #333;
+            margin-bottom: 10px; /* Added margin */
+        }
+        .tweet-actions {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin-top: 10px;
+            border-top: 1px solid #eee;
+            padding-top: 10px;
+        }
+        .tweet-action-btn {
+            background: none;
+            border: none;
+            color: #66757f;
+            cursor: pointer;
+            font-size: 0.9em;
+            display: flex;
+            align-items: center;
+            transition: color 0.2s ease;
+        }
+        .tweet-action-btn:hover {
+            color: #1da1f2;
+        }
+        .tweet-action-btn.liked {
+            color: #e0245e; /* Red for liked */
+        }
+        .tweet-action-btn .icon {
+            margin-right: 5px;
+            font-size: 1.2em; /* Make icons slightly larger */
+        }
+        .tweet-date {
+            font-size: 0.8em;
+            color: #888;
+            margin-top: 10px;
+            text-align: right;
+        }
+        .error-message {
+            color: #e0245e;
+            margin-top: -10px;
+            margin-bottom: 10px;
+            font-size: 0.9em;
+            text-align: center;
+            width: 80%;
+            max-width: 400px;
+        }
+        .hidden {
+            display: none !important;
+        }
+    </style>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            Twitter Clone
+        </div>
+
+        <div id="auth-section" class="form-section">
+            <div id="login-form-container">
+                <h2>Login</h2>
+                <div class="form-group">
+                    <label for="login-email">Email:</label>
+                    <input type="email" id="login-email" placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password:</label>
+                    <input type="password" id="login-password" placeholder="Enter your password">
+                </div>
+                <p id="login-error" class="error-message hidden"></p>
+                <button id="login-btn" class="btn">Login</button>
+                <p class="switch-form">Don't have an account? <a href="#" id="show-signup">Sign up</a></p>
+            </div>
+
+            <div id="signup-form-container" class="hidden">
+                <h2>Sign Up</h2>
+                <div class="form-group">
+                    <label for="signup-username">Username:</label>
+                    <input type="text" id="signup-username" placeholder="Choose a username">
+                </div>
+                <div class="form-group">
+                    <label for="signup-email">Email:</label>
+                    <input type="email" id="signup-email" placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label for="signup-password">Password:</label>
+                    <input type="password" id="signup-password" placeholder="Create a password">
+                </div>
+                <p id="signup-error" class="error-message hidden"></p>
+                <button id="signup-btn" class="btn">Sign Up</button>
+                <p class="switch-form">Already have an account? <a href="#" id="show-login">Login</a></p>
+            </div>
+        </div>
+
+        <div id="feed-section" class="feed-section">
+            <h2>Your Feed</h2>
+            <div class="new-tweet-form">
+                <textarea id="tweet-input" placeholder="What's happening?"></textarea>
+                <button id="post-tweet-btn">Tweet</button>
+            </div>
+            <ul id="tweet-list" class="tweet-list">
+                <!-- Tweets will be added here -->
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const authSection = document.getElementById('auth-section');
+            const loginFormContainer = document.getElementById('login-form-container');
+            const signupFormContainer = document.getElementById('signup-form-container');
+            const feedSection = document.getElementById('feed-section');
+
+            const showSignupLink = document.getElementById('show-signup');
+            const showLoginLink = document.getElementById('show-login');
+
+            const loginEmailInput = document.getElementById('login-email');
+            const loginPasswordInput = document.getElementById('login-password');
+            const loginBtn = document.getElementById('login-btn');
+            const loginError = document.getElementById('login-error');
+
+            const signupUsernameInput = document.getElementById('signup-username');
+            const signupEmailInput = document.getElementById('signup-email');
+            const signupPasswordInput = document.getElementById('signup-password');
+            const signupBtn = document.getElementById('signup-btn');
+            const signupError = document.getElementById('signup-error');
+
+            const tweetInput = document.getElementById('tweet-input');
+            const postTweetBtn = document.getElementById('post-tweet-btn');
+            const tweetList = document.getElementById('tweet-list');
+
+            let currentUser = null; // In a real app, this would come from the server
+
+            // --- Dummy User Data (for client-side simulation only) ---
+            const registeredUsers = {}; // Stores {email: {username, password}}
+
+            // --- Helper Functions ---
+            function showLogin() {
+                loginFormContainer.classList.remove('hidden');
+                signupFormContainer.classList.add('hidden');
+                loginError.classList.add('hidden');
+                signupError.classList.add('hidden');
+            }
+
+            function showSignup() {
+                signupFormContainer.classList.remove('hidden');
+                loginFormContainer.classList.add('hidden');
+                loginError.classList.add('hidden');
+                signupError.classList.add('hidden');
+            }
+
+            function showFeed() {
+                authSection.classList.add('hidden');
+                feedSection.classList.remove('hidden');
+                renderTweets(); // Render initial tweets
+            }
+
+            function showAuth() {
+                authSection.classList.remove('hidden');
+                feedSection.classList.add('hidden');
+                currentUser = null;
+                showLogin(); // Go back to login by default
+            }
+
+            function displayError(element, message) {
+                element.textContent = message;
+                element.classList.remove('hidden');
+            }
+
+            function hideError(element) {
+                element.classList.add('hidden');
+                element.textContent = '';
+            }
+
+            // --- Event Listeners ---
+            showSignupLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                showSignup();
+            });
+
+            showLoginLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                showLogin();
+            });
+
+            signupBtn.addEventListener('click', () => {
+                hideError(signupError);
+                const username = signupUsernameInput.value.trim();
+                const email = signupEmailInput.value.trim();
+                const password = signupPasswordInput.value.trim();
+
+                if (!username || !email || !password) {
+                    displayError(signupError, 'Please fill in all fields.');
+                    return;
+                }
+                if (registeredUsers[email]) {
+                    displayError(signupError, 'Email already registered. Please log in.');
+                    return;
+                }
+                if (password.length < 6) {
+                    displayError(signupError, 'Password must be at least 6 characters long.');
+                    return;
+                }
+
+                registeredUsers[email] = { username, password };
+                alert('Sign up successful! Please log in.');
+                signupUsernameInput.value = '';
+                signupEmailInput.value = '';
+                signupPasswordInput.value = '';
+                showLogin();
+            });
+
+            loginBtn.addEventListener('click', () => {
+                hideError(loginError);
+                const email = loginEmailInput.value.trim();
+                const password = loginPasswordInput.value.trim();
+
+                if (!email || !password) {
+                    displayError(loginError, 'Please enter your email and password.');
+                    return;
+                }
+
+                const user = registeredUsers[email];
+                if (!user || user.password !== password) {
+                    displayError(loginError, 'Invalid email or password.');
+                    return;
+                }
+
+                currentUser = { email: email, username: user.username };
+                alert(`Welcome back, ${currentUser.username}!`);
+                loginEmailInput.value = '';
+                loginPasswordInput.value = '';
+                showFeed();
+            });
+
+            // --- Tweet Functionality ---
+            // Added 'likes' and 'likedBy' (for simulation) to tweet objects
+            let tweets = [
+                { id: 1, author: "Elon Musk", content: "Excited about the future of AI! 🚀 #AI #Future", date: new Date(2023, 10, 20, 10, 30), likes: 10, likedBy: [] },
+                { id: 2, author: "Twitter Dev", content: "Just rolled out some new features! Check them out. #Update", date: new Date(2023, 10, 19, 14, 0), likes: 5, likedBy: [] },
+                { id: 3, author: "JaneDoe", content: "Loving this new Twitter clone! So much potential.", date: new Date(2023, 10, 18, 9, 15), likes: 2, likedBy: [] }
+            ];
+            let nextTweetId = 4; // To assign unique IDs to new tweets
+
+            function renderTweets() {
+                tweetList.innerHTML = ''; // Clear existing tweets
+                tweets.sort((a, b) => b.date - a.date); // Sort by newest first
+
+                tweets.forEach(tweet => {
+                    const tweetItem = document.createElement('li');
+                    tweetItem.classList.add('tweet-item');
+
+                    // Check if the current user has liked this tweet (for styling)
+                    const isLiked = currentUser && tweet.likedBy.includes(currentUser.email);
+
+                    tweetItem.innerHTML = `
+                        <div class="tweet-author">@${tweet.author}</div>
+                        <div class="tweet-content">${tweet.content}</div>
+                        <div class="tweet-date">${tweet.date.toLocaleString()}</div>
+                        <div class="tweet-actions">
+                            <button class="tweet-action-btn like-btn ${isLiked ? 'liked' : ''}" data-tweet-id="${tweet.id}">
+                                <i class="fas fa-heart icon"></i> <span class="like-count">${tweet.likes}</span>
+                            </button>
+                            <button class="tweet-action-btn comment-btn">
+                                <i class="fas fa-comment icon"></i> Comment
+                            </button>
+                            <button class="tweet-action-btn retweet-btn">
+                                <i class="fas fa-retweet icon"></i> Retweet
+                            </button>
+                        </div>
+                    `;
+                    tweetList.appendChild(tweetItem);
+                });
+
+                // Add event listeners to the new like buttons
+                document.querySelectorAll('.like-btn').forEach(button => {
+                    button.addEventListener('click', handleLike);
+                });
+
+                // Add placeholder alerts for comment/retweet for now
+                document.querySelectorAll('.comment-btn').forEach(button => {
+                    button.addEventListener('click', () => alert('Comment functionality coming soon!'));
+                });
+                document.querySelectorAll('.retweet-btn').forEach(button => {
+                    button.addEventListener('click', () => alert('Retweet functionality coming soon!'));
+                });
+            }
+
+            function handleLike(event) {
+                if (!currentUser) {
+                    alert('You must be logged in to like a tweet.');
+                    showAuth();
+                    return;
+                }
+
+                const button = event.currentTarget;
+                const tweetId = parseInt(button.dataset.tweetId);
+                const tweet = tweets.find(t => t.id === tweetId);
+
+                if (tweet) {
+                    const likeCountSpan = button.querySelector('.like-count');
+                    const userEmail = currentUser.email;
+
+                    if (tweet.likedBy.includes(userEmail)) {
+                        // User already liked, so unlike
+                        tweet.likes--;
+                        tweet.likedBy = tweet.likedBy.filter(email => email !== userEmail);
+                        button.classList.remove('liked');
+                    } else {
+                        // User hasn't liked, so like
+                        tweet.likes++;
+                        tweet.likedBy.push(userEmail);
+                        button.classList.add('liked');
+                    }
+                    likeCountSpan.textContent = tweet.likes; // Update displayed count
+                }
+            }
+
+
+            postTweetBtn.addEventListener('click', () => {
+                if (!currentUser) {
+                    alert('You must be logged in to post a tweet.');
+                    showAuth();
+                    return;
+                }
+
+                const tweetContent = tweetInput.value.trim();
+                if (tweetContent) {
+                    const newTweet = {
+                        id: nextTweetId++, // Assign unique ID
+                        author: currentUser.username,
+                        content: tweetContent,
+                        date: new Date(),
+                        likes: 0,
+                        likedBy: []
+                    };
+                    tweets.push(newTweet);
+                    tweetInput.value = ''; // Clear textarea
+                    renderTweets(); // Re-render tweets to show new one
+                } else {
+                    alert('Tweet cannot be empty!');
+                }
+            });
+
+            // Initial view
+            showLogin();
+        });
+    </script>
+</body>
+</html>
